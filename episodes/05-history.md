@@ -216,8 +216,8 @@ $ cat guacamole.md
 As you might guess from its name,
 `git restore` restores an old version of a file.
 By default,
-it recovers the version of the file recorded in `HEAD`,
-which is the last saved commit.
+it recovers the version of the file recorded in the Index / Staging Area. If nothing is staged, this is the same as
+as the last saved commit.
 If we want to go back even further,
 we can use a commit identifier instead, using `-s` option:
 
