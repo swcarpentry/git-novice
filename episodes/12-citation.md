@@ -6,65 +6,91 @@ exercises: 0
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Make your work easy to cite
+- Explain why providing citation information in a repository matters for credit
+  and reproducibility.
+- Make your repository easy to cite with a `CITATION.cff` or `CITATION` file.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
+- Why should I provide citation information for my work?
 - How can I make my work easier to cite?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-You may want to include a file called `CITATION` or `CITATION.txt`
-that describes how to reference your project;
-the [one for Software
-Carpentry](https://github.com/swcarpentry/website/blob/gh-pages/CITATION)
-states:
+Software and scripts are central to modern research, yet they are often hard to
+cite consistently. As Mike Jackson explains in
+[*How to cite and describe software*](https://www.software.ac.uk/publication/how-cite-and-describe-software),
+citing only an associated journal article is often not enough: many research
+tools have no dedicated paper, and even when one exists, the version of the
+software used in an analysis may differ from the version described in the paper.
+Adding explicit citation metadata to your repository helps others credit
+contributors and record the exact version they used, especially when releases
+are archived with a persistent DOI (see the [Hosting](13-hosting.md) episode).
 
-```source
-To reference Software Carpentry in publications, please cite:
+The recommended way to provide this metadata is to add a
+[Citation File Format (`CITATION.cff`)](https://citation-file-format.github.io/)
+file at the root of your repository. CFF is a standardized, human- and
+machine-readable YAML format for software and datasets:
 
-Greg Wilson: "Software Carpentry: Lessons Learned". F1000Research,
-2016, 3:62 (doi: 10.12688/f1000research.3-62.v2).
-
-@online{wilson-software-carpentry-2016,
-  author      = {Greg Wilson},
-  title       = {Software Carpentry: Lessons Learned},
-  version     = {2},
-  date        = {2016-01-28},
-  url         = {http://f1000research.com/articles/3-62/v2},
-  doi         = {10.12688/f1000research.3-62.v2}
-}
+```yaml
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "My Research Software"
+authors:
+  - family-names: "Doe"
+    given-names: "Jane"
+version: "1.0.0"
+date-released: "2025-05-01"
+license: "MIT"
+repository-code: "https://github.com/example/my-research-software"
 ```
 
-More detailed advice, and other ways to make your code citable can be found
-[at the Software Sustainability Institute blog](https://www.software.ac.uk/publication/how-cite-and-describe-software) and in:
+Including a `CITATION.cff` file integrates with common research tools:
 
-```source
-Smith AM, Katz DS, Niemeyer KE, FORCE11 Software Citation Working Group. (2016) Software citation
-principles. [PeerJ Computer Science 2:e86](https://peerj.com/articles/cs-86/)
-https://doi.org/10.7717/peerj-cs.8
-```
+- On GitHub, it automatically enables a
+  ["Cite this repository" sidebar widget](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files)
+  with ready-to-copy APA and BibTeX snippets.
+- When you
+  [archive GitHub releases on Zenodo](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content),
+  Zenodo reads the metadata from `CITATION.cff`, and reference managers such as
+  Zotero can import it directly.
+- You can create and update a `CITATION.cff` file using the
+  [cffinit](https://citation-file-format.github.io/cff-initializer-javascript/)
+  web tool, and optionally include a `preferred-citation` (such as an associated
+  journal article) when one exists.
 
-There is also an [`@software{...`](https://www.google.com/search?q=git+citation+%22%40software%7B%22)
-[BibTeX](https://www.ctan.org/pkg/bibtex) entry type in case
-no "umbrella" citation like a paper or book exists for the project you want to
-make citable.
+Some projects also (or instead) include a plain-text `CITATION` or
+`CITATION.txt` file with human-readable instructions and a
+[BibTeX](https://www.ctan.org/pkg/bibtex) or
+[BibLaTeX](https://www.ctan.org/pkg/biblatex) entry, such as the archived
+[Software Carpentry `CITATION` file](https://github.com/swcarpentry/website-archive/blob/gh-pages/CITATION).
+When no umbrella paper or book exists for a project, BibLaTeX provides a
+dedicated `@software` entry type for citing software directly. Because tools
+such as GitHub and
+[`cffconvert`](https://github.com/citation-file-format/cffconvert) can generate
+BibTeX entries from `CITATION.cff`, maintaining a `CITATION.cff` file avoids
+keeping multiple formats in sync by hand.
 
-Finally, you may wish to include citation information in a [Citation File Format
-(`CITATION.cff`)](https://citation-file-format.github.io/). CFF files are standardized human and machine readable citation
-information files for software and datasets. If you host your repository on GitHub, this information is automatically linked
-and rendered on the repository page and a BibTeX snippet is provided, which users can copy and paste, making it easy for
-your project to be cited. Further, integration with both Zenodo and Zotero is supported.
+## Further Reading
 
-A [chapter of The Turing Way](https://the-turing-way.netlify.app/communication/citable/citable-cite#citing-software) provides more detail on how you can use CFF files to make your software citable.
-
-You can use the [cff-init](https://citation-file-format.github.io/cff-initializer-javascript/#/) website to easily
-create and update a `CITATION.cff` file.
+- Mike Jackson,
+  [*How to cite and describe software*](https://www.software.ac.uk/publication/how-cite-and-describe-software),
+  Institute for Research Software.
+- Smith AM, Katz DS, Niemeyer KE, FORCE11 Software Citation Working Group
+  (2016), *Software citation principles*, PeerJ Computer Science 2:e86,
+  [https://doi.org/10.7717/peerj-cs.86](https://doi.org/10.7717/peerj-cs.86).
+- *The Turing Way* chapter on
+  [Making Research Objects Citable](https://book.the-turing-way.org/communication/citable/citable-cite/).
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Add a CITATION file to a repository to explain how you want your work cited.
+- Provide explicit citation metadata so others can credit contributors and
+  record the exact software version they used.
+- Add a `CITATION.cff` file to give both humans and tools (such as GitHub,
+  Zenodo, and Zotero) standardized citation metadata.
+- Plain-text `CITATION` files and BibTeX/BibLaTeX entries (including the
+  BibLaTeX `@software` type) can also specify how to cite a project.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
